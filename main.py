@@ -2,13 +2,13 @@ from time import sleep
 
 
 class ConwaysGame:
-    def __init__(self, map_width: int, map_height: int, initial_population: list, steps: int = 2, step_wait_time: float = 0.5) -> None:
+    def __init__(self, map_width: int, map_height: int, initial_population: list, generations: int = 2, generation_time: float = 0.5) -> None:
         self.map_width: int = map_width
         self.map_height: int = map_height
         self.map = self.__generate_map__()
         self.initial_population: list = initial_population
-        self.steps: int = steps
-        self.step_wait_time: float = step_wait_time
+        self.generations: int = generations
+        self.generation_time: float = generation_time
 
     def __generate_map__(self) -> list:
         return [[False for y in range(self.map_height)] for x in range(self.map_width)]
@@ -51,7 +51,7 @@ class ConwaysGame:
         return living_neighbors
 
     def __step__(self) -> None:
-        sleep(self.step_wait_time)
+        sleep(self.generation_time)
         new_map: list = self.__generate_map__()
         for y in range(self.map_height):
             for x in range(self.map_width):
@@ -72,12 +72,12 @@ class ConwaysGame:
         self.__apply_initial_population__()
         self.__print_string_map__()
 
-        if self.steps == 0:
+        if self.generations == 0:
             while True:
                 self.__step__()
                 self.__print_string_map__()
         else:
-            for steps in range(self.steps):
+            for generations in range(self.generations):
                 self.__step__()
                 self.__print_string_map__()
 
